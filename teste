@@ -1,0 +1,104 @@
+1) clientes.txt
+Lista de Clientes
+Nome: Ana Silva - Telefone: (11) 99999-1111
+Nome: João Pereira - Telefone: (21) 98888-2222
+Nome: Maria Oliveira - Telefone: (31) 97777-3333
+Nome: Carlos Souza - Telefone: (41) 96666-4444
+
+2) index.js
+const fs = require('fs')
+
+fs.readFile('clientes.txt', 'utf8', (err, data) => {
+    if(err) return console.error(err)
+    console.log("Lista de Clientes:\n" + data)
+})
+
+3) desconto.js
+function funcionario(dias, valorDia){
+    let salario = dias * valorDia
+    let desconto = salario * 0.11  // 9% FGTS + 2% Almoço
+    let total = salario - desconto
+
+    console.log("Salário:", salario)
+    console.log("Desconto:", desconto)
+    console.log("Total com desconto:", total)
+}
+
+export default funcionario
+
+4) desconto.mjs
+function Desconto(a, b){
+    console.log("Resultado:", a * b)
+}
+
+export default Desconto
+
+5) index.mjs
+import funcionario from "./desconto.js"
+import Desconto from "./desconto.mjs"
+
+// Teste de salário
+funcionario(30, 31.25)
+Desconto(1200, 0.6)
+
+// Nome e idade
+let nome = prompt("Qual é o seu nome?")
+let idade = prompt("Quantos anos você tem?")
+console.log(`${nome} tem ${idade} anos.`)
+
+// Operações matemáticas
+let x = +prompt("Digite o primeiro número:")
+let y = +prompt("Digite o segundo número:")
+
+console.log("Soma:", x+y, "Mult:", x*y, "Div:", x/y, "Sub:", x-y)
+
+function operacoes(a, b){
+    console.log("Soma:", a+b)
+    console.log("Multiplicação:", a*b)
+    console.log("Divisão:", a/b)
+    console.log("Subtração:", a-b)
+}
+
+operacoes(x, y)
+
+// Dados pessoais
+let nomePessoa = prompt("Nome:")
+let endereco = prompt("Endereço (cidade, estado, CEP):")
+let telefone = prompt("Telefone:")
+let areaAtuacao = prompt("Área de atuação:")
+
+console.log("Nome:", nomePessoa)
+console.log("Endereço:", endereco)
+console.log("Telefone:", telefone)
+console.log("Área de atuação:", areaAtuacao)
+
+// Lucro de vendas
+let totalVendas = +prompt("Total de vendas projetado:")
+console.log("Lucro 23%:", totalVendas * 0.23)
+
+// Maior de 5 números
+let numeros = []
+for(let i=0;i<5;i++) numeros.push(+prompt(`Digite número ${i+1}:`))
+console.log("Maior número:", Math.max(...numeros))
+
+// Contagem de idades
+let maior = 0, menor = 0, idadePessoa
+while((idadePessoa = +prompt("Digite idade (0 sai):")) !== 0){
+    idadePessoa >= 18 ? maior++ : menor++
+}
+console.log("Maiores de idade:", maior)
+console.log("Menores de idade:", menor)
+
+// IMC
+function calcularIMC(){
+    let nomeIMC = prompt("Nome:")
+    let peso = +prompt("Peso (kg):")
+    let altura = +prompt("Altura (m):")
+    let imc = peso / (altura**2)
+    let categoria = imc<18.5 ? "Abaixo do peso" :
+                    imc<24.9 ? "Peso normal" :
+                    imc<29.9 ? "Sobrepeso" : "Obesidade"
+    console.log(nomeIMC, "IMC:", imc.toFixed(2), "Categoria:", categoria)
+}
+
+calcularIMC()
